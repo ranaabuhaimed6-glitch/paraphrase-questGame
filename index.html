@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة إعادة الصياغة · Paraphrase Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3ECFC;--card:#FFFFFF;--ink:#2A1A4A;--muted:#6B5A8C;--p1:#7C3AED;--p2:#A855F7;--soft:#EDE3FB;--track:#E4D8F7;--ok:#15803D;--warn:#B45309;--bad:#B91C1C;--on:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1230;--card:#2A1B4A;--ink:#F3ECFF;--muted:#B9A6DD;--p1:#A78BFA;--p2:#C084FC;--soft:#38265F;--track:#3B2A66;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--on:#1B1230}}
+:root[data-theme="dark"]{--bg:#1B1230;--card:#2A1B4A;--ink:#F3ECFF;--muted:#B9A6DD;--p1:#A78BFA;--p2:#C084FC;--soft:#38265F;--track:#3B2A66;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--on:#1B1230}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Nunito","Cairo",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,.badge,button,.line{font-family:"Fredoka","Cairo",system-ui,sans-serif}
+.app{max-width:640px;margin:0 auto;padding:14px 16px 32px}
+.bar{display:flex;justify-content:flex-end;margin-bottom:10px}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 0 var(--track)}
+h1{font-size:2.4rem;line-height:1.2;margin:8px 0 6px;color:var(--p1)}
+h2{font-size:1.5rem;margin:0 0 8px;color:var(--p1)}
+.muted{color:var(--muted)}
+.logo{font-size:3rem}
+.credits{margin:0 0 14px;padding:8px 12px;border-radius:14px;background:var(--soft);color:var(--p1);font-size:.9rem;font-weight:700}
+ol{padding-inline-start:22px}li{margin:6px 0}
+button{border:0;border-radius:16px;padding:12px 22px;font-size:1.05rem;font-weight:600;cursor:pointer;color:var(--on);background:var(--p1);box-shadow:0 5px 0 var(--p2);transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--p2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:var(--soft);color:var(--p1);box-shadow:0 5px 0 var(--track)}
+button.sm{padding:6px 16px;font-size:.95rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.badge{background:var(--p1);color:var(--on);border-radius:999px;padding:4px 14px;font-weight:600}
+.stars{font-size:1.3rem;color:var(--p1)}
+.label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+:lang(ar) .label{letter-spacing:0;text-transform:none;font-size:.9rem}
+.line{font-size:1.45rem;line-height:1.5;margin:6px 0 16px;color:var(--ink)}
+textarea{width:100%;min-height:96px;border:3px solid var(--track);border-radius:16px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);resize:vertical}
+textarea:focus{outline:none;border-color:var(--p2)}
+.meter{margin:16px 0 4px}
+.meterhead{display:flex;justify-content:space-between;font-weight:700}
+.track{position:relative;height:18px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:6px;direction:ltr}
+.fill{height:100%;width:0;background:var(--ok);border-radius:999px;transition:width .25s,background .25s}
+.goal{position:absolute;top:0;bottom:0;left:30%;width:3px;background:var(--ink);opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:2px dashed var(--track);border-radius:999px;padding:4px 12px;font-weight:700;color:var(--muted)}
+.chip.hit{border:2px solid var(--p1);background:var(--soft);color:var(--p1);animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.msg{min-height:3em;font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.big{font-size:3rem;letter-spacing:6px;color:var(--p1);margin:8px 0}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:.95rem}
+footer{margin-top:18px;text-align:center;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="bar"><button id="lang" class="ghost sm" type="button">English</button></div>
+
+<section id="start" class="screen on card">
+  <div class="logo" aria-hidden="true">🔮</div>
+  <h1 data-k="title"></h1>
+  <p class="muted" data-k="tag"></p>
+  <p class="credits"><span data-k="made"></span> <span dir="ltr">Rana Mohammed · Norah Khaled · Ghala Saeed · Jenan Majed · Lameer Ahmed</span></p>
+  <ol><li data-k="r1"></li><li data-k="r2"></li><li data-k="r3"></li></ol>
+  <div class="btns"><button id="go" data-k="go"></button></div>
+</section>
+
+<section id="play" class="screen">
+  <div class="top"><span class="badge" id="rnd"></span><span class="stars" id="tot">0 ★</span></div>
+  <div class="card">
+    <div class="label" data-k="orig"></div>
+    <p class="line" id="orig"></p>
+    <label class="label" for="inp" data-k="mine"></label>
+    <textarea id="inp" data-ph="ph"></textarea>
+    <div class="meter">
+      <div class="meterhead"><span data-k="copy"></span><span id="pct" dir="ltr">0%</span></div>
+      <div class="track" aria-hidden="true"><div class="fill" id="fill"></div><div class="goal"></div></div>
+      <div class="muted" style="font-size:.85rem" data-k="goal"></div>
+    </div>
+    <div class="label" style="margin-top:12px"><span data-k="idea"></span> <span id="idn" dir="ltr">0/3</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="btns"><button id="chk" data-k="chk"></button><button id="nxt" class="ghost" style="display:none"></button></div>
+  </div>
+</section>
+
+<section id="end" class="screen card">
+  <h2 data-k="done"></h2>
+  <div class="big" id="fin" dir="ltr"></div>
+  <p id="finmsg"></p>
+  <div class="note" data-k="note"></div>
+  <div class="btns" style="margin-top:16px"><button id="again" data-k="again"></button></div>
+</section>
+<footer data-k="foot"></footer>
+</main>
+<script>
+var S = {
+ ar:{title:"مغامرة إعادة الصياغة",tag:"قلها بأسلوبك. حافظ على الفكرة. تجنّب النسخ.",made:"إعداد:",r1:"تظهر لك جملة واحدة.",r2:"أعد كتابتها بكلماتك مع الحفاظ على نفس الفكرة.",r3:"اجعل نسبة النسخ أقل من 30% لتفوز بالجولة.",go:"ابدأ المغامرة",
+  orig:"الجملة الأصلية",mine:"نسختك",ph:"اكتبها بكلماتك…",copy:"نسبة النسخ",goal:"الهدف: ابقَ يسار الخط (أقل من 30%)",idea:"نفس الفكرة؟",chk:"تحقق",
+  done:"اكتملت المغامرة!",note:"كاشف A* لدينا يحسب الكلمات المنسوخة. إعادة الصياغة تحفظ الفكرة وتغيّر الكلمات، لذلك يعطيها كاشف الكلمات نسبة منخفضة. المعنى هو الجزء الصعب.",again:"العب مرة أخرى",
+  foot:"البحث بخوارزمية A* لكشف الانتحال · CS370",round:"الجولة",next:"الجولة التالية ←",finish:"إنهاء ←",
+  few:"اكتب 4 كلمات على الأقل أولاً.",close:"قريب جداً من الأصل ({p}%). بدّل المزيد من الكلمات بكلماتك.",drift:"نسبة النسخ منخفضة، لكن الفكرة ابتعدت. أعد الفكرة الأساسية.",ok:"أحسنت!",copied:"نسبة النسخ",
+  top:"كاتب محترف! غيّرت الكلمات وحافظت على المعنى.",mid:"عمل رائع! بقيت خطوات قليلة لتصبح محترفاً.",low:"بداية جيدة. جرّب استبدال المزيد من الكلمات بكلماتك.",lang:"English"},
+ en:{title:"Paraphrase Quest",tag:"Say it your way. Keep the idea. Skip the copying.",made:"Made by",r1:"You get one line of text.",r2:"Rewrite it in your own words, keeping the same idea.",r3:"Keep the copy score under 30% to win the round.",go:"Start the quest",
+  orig:"Original line",mine:"Your version",ph:"Write it in your own words…",copy:"Copy score",goal:"Goal: stay left of the line (under 30%)",idea:"Same idea?",chk:"Check",
+  done:"Quest complete!",note:"Our A* checker counts copied words. A paraphrase keeps the idea but changes the words, so a word-matching checker scores it low. Meaning is the hard part.",again:"Play again",
+  foot:"A* Search for Plagiarism Detection · CS370",round:"Round",next:"Next round →",finish:"Finish →",
+  few:"Write at least 4 words first.",close:"Too close to the original ({p}%). Swap more words for your own.",drift:"Low copying, but the idea drifted. Bring back the main idea.",ok:"Nice!",copied:"copied",
+  top:"Master paraphraser! You changed the words and kept the meaning.",mid:"Great work! A few more word swaps and you’re a master.",low:"Good start. Try replacing more words with your own.",lang:"العربية"}
+};
+var ROUNDS = [
+ {t:{ar:"على الطالب أن يذكر دائماً اسم صاحب الفكرة التي يستفيد منها.",en:"Students should always give credit to the authors whose ideas they use."},
+  i:{ar:[["الطالب",/طالب|طلاب|طلبه|متعلم|دارس|تلميذ/],["نسب الفضل",/ذكر|نسب|عزو|توثيق|وثق|اشار|احال|مرجع|مصدر|اعتراف|اعترف|شكر|تقدير|اسناد|استشهد|اقتباس/],["صاحب الفكرة",/صاحب|مولف|كاتب|باحث|فكر|افكار|مصدر|عمل/]],
+     en:[["Students",/student|learner|pupil|scholar/],["Giving credit",/credit|cite|citation|acknowledg|attribut|referenc|mention|thank/],["Authors’ ideas",/author|writer|source|idea|work|thought/]]}},
+ {t:{ar:"الخوارزمية الجيدة تجد أقصر طريق دون أن تضيع الوقت.",en:"A good search algorithm finds the shortest path without wasting time."},
+  i:{ar:[["طريقة ذكية",/خوارزم|طريقه|اسلوب|برنامج|بحث|منهج|نظام/],["أفضل مسار",/اقصر|افضل|امثل|اسرع|اقل|مثالي|مسار|طريق|مختصر|قصير/],["دون هدر",/وقت|زمن|جهد|ضيع|ضياع|هدر|تبذير|اهدار|بلا داعي|دون داعي/]],
+     en:[["Smart method",/algorithm|method|program|procedure|search|technique/],["Best route",/short|best|cheap|optimal|quick|fast|efficient/],["No wasted effort",/wast|time|effort|unnecessar|extra|useless/]]}},
+ {t:{ar:"تحتفظ المكتبات بقاعات هادئة يستطيع الناس فيها القراءة والدراسة بسلام.",en:"Libraries keep quiet rooms where people can read and study in peace."},
+  i:{ar:[["مكتبة",/مكتب|كتب|كتاب/],["الهدوء",/هادي|هدو|سكون|سكين|صمت|ساكن|سلام|راحه/],["القراءة أو الدراسة",/قرا|دراس|درس|ذاكر|تعلم|مراجعه|بحث|مطالع/]],
+     en:[["Library",/librar|book/],["Quiet",/quiet|silen|calm|peace|still|noise/],["Reading or studying",/read|study|learn|homework|research/]]}},
+ {t:{ar:"يرتفع القمر ببطء فوق الصحراء ويحوّل الرمال إلى فضة.",en:"The moon rises slowly over the desert and turns the sand silver."},
+  i:{ar:[["القمر",/قمر|بدر|هلال|ليل/],["الصحراء",/صحرا|رمل|رمال|كثبان|بريه|قفر/],["لمعان فضي",/فض|لمع|تلالا|وهج|ضو|نور|سطع|لامع|براق|بريق/]],
+     en:[["Moon",/moon|lunar|night/],["Desert",/desert|dune|sand/],["Silver glow",/silver|shin|glow|pale|gleam|bright|light|glitter/]]}},
+ {t:{ar:"العمل الجماعي الجيد يعني أن يتقاسم كل عضو العمل ويستمع إلى الآخرين.",en:"Good teamwork means every member shares the work and listens to others."},
+  i:{ar:[["الفريق",/فريق|جماع|مجموع|عضو|اعضاء|معا|زميل|زملاء|تعاون|شريك|شركاء/],["تقاسم العمل",/تقاسم|قسم|تقسيم|توزيع|وزع|شارك|مشارك|اشترك|ساهم|مساهم|كل|الجميع|بالتساوي|ساعد/],["الاستماع",/استماع|يستمع|اصغاء|يصغي|سمع|احترام|يحترم|راي|اراء|صوت|انصات|ينصت/]],
+     en:[["Team",/team|group|crew|member|colleague|together|collaborat|partner/],["Sharing work",/share|split|divide|contribut|each|everyone|equal|help/],["Listening",/listen|hear|respect|attent|opinion|voice|idea/]]}}
+];
+var STOP = {
+ en:new Set("a an the of to and in on at is are was were be it its they their that this with for by as from can will or so we you your".split(" ")),
+ ar:new Set("في من الي علي عن مع هذا هذه ذلك تلك التي الذي الذين ان انه انها كان كانت هو هي هم هن ما لا او ثم قد بعد عند حتي لكن بين كما ايضا اذا حيث لم لن".split(" "))
+};
+var $ = function(id){return document.getElementById(id)};
+var lang = "ar", r = 0, total = 0, passed = false, screen = "start", mode = "";
+function nrm(s){
+ if(lang==="ar") return s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ئ/g,"ي").replace(/ؤ/g,"و").replace(/ء/g,"");
+ return s.toLowerCase();
+}
+function toks(s){
+ s = nrm(s).replace(lang==="ar"?/[^\u0621-\u064A\s]/g:/[^a-z\s]/g," ");
+ return s.split(/\s+/).filter(function(w){return w.length>1&&!STOP[lang].has(w)}).map(function(w){
+  return lang==="ar"?w.replace(/^ال(?=.{2})/,""):(w.length>3&&w.slice(-1)==="s"?w.slice(0,-1):w);
+ });
+}
+function lcs(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d.push(new Array(b.length+1).fill(0))}
+ for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[a.length][b.length]}
+function copyPct(o,p){var a=toks(o),b=toks(p);return b.length?Math.round(100*lcs(a,b)/b.length):0}
+function show(id){screen=id;["start","play","end"].forEach(function(s){$(s).classList.toggle("on",s===id)})}
+function chips(){var q=ROUNDS[r];$("chips").innerHTML="";q.i[lang].forEach(function(x,k){var c=document.createElement("span");c.className="chip";c.id="c"+k;c.textContent=x[0];$("chips").appendChild(c)})}
+function render(){var q=ROUNDS[r];$("rnd").textContent=S[lang].round+" "+(r+1)+" / "+ROUNDS.length;$("orig").textContent=q.t[lang];chips();
+ $("nxt").textContent=r===ROUNDS.length-1?S[lang].finish:S[lang].next;$("msg").textContent="";update()}
+function load(){passed=false;$("inp").value="";$("nxt").style.display="none";$("chk").style.display="";render()}
+function update(){var q=ROUNDS[r],txt=$("inp").value,p=copyPct(q.t[lang],txt),n=0,t=nrm(txt);
+ $("pct").textContent=p+"%";$("fill").style.width=Math.min(100,p)+"%";$("fill").style.background=p<=30?"var(--ok)":p<=50?"var(--warn)":"var(--bad)";
+ q.i[lang].forEach(function(x,k){var hit=x[1].test(t),c=$("c"+k);if(hit)n++;if(c)c.classList.toggle("hit",hit)});
+ $("idn").textContent=n+"/3";return {p:p,n:n}}
+function check(){var s=update(),L=S[lang],words=$("inp").value.trim().split(/\s+/).filter(Boolean).length;
+ if(words<4){$("msg").textContent=L.few;return}
+ if(s.p>30){$("msg").textContent=L.close.replace("{p}",s.p);return}
+ if(s.n<2){$("msg").textContent=L.drift;return}
+ var st=s.p<=10?3:s.p<=20?2:1;if(!passed){total+=st;passed=true}
+ $("tot").textContent=total+" ★";$("msg").textContent=L.ok+" "+"★".repeat(st)+" ("+L.copied+" "+s.p+"%)";
+ $("chk").style.display="none";$("nxt").style.display=""}
+function endMsg(){var L=S[lang];$("fin").textContent=total+" / "+ROUNDS.length*3+" ★";$("finmsg").textContent=total>=12?L.top:total>=7?L.mid:L.low}
+function apply(){var L=S[lang],h=document.documentElement;h.lang=lang;h.dir=lang==="ar"?"rtl":"ltr";document.title=lang==="ar"?"مغامرة إعادة الصياغة · Paraphrase Quest":"Paraphrase Quest · مغامرة إعادة الصياغة";
+ document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=L[e.dataset.k]});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=L[e.dataset.ph]});
+ $("lang").textContent=L.lang;if(screen==="play")render();if(screen==="end")endMsg()}
+$("lang").onclick=function(){lang=lang==="ar"?"en":"ar";apply()};
+$("go").onclick=function(){r=0;total=0;$("tot").textContent="0 ★";show("play");load()};
+$("inp").oninput=update;$("chk").onclick=check;
+$("nxt").onclick=function(){if(r===ROUNDS.length-1){endMsg();show("end")}else{r++;load()}};
+$("again").onclick=function(){show("start")};
+apply();
+</script>
+</body>
+</html>
